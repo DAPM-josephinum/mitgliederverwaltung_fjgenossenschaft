@@ -1,11 +1,40 @@
 @page "/"
+@using Genossenschaft.Core.Modelle
+@using Genossenschaft.Data
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<GenossenschaftDbContext> DbFactory
 
 <PageTitle>Übersicht</PageTitle>
 
 <h1>Übersicht</h1>
 
-<p>Willkommen in der Mitgliederverwaltung der FJ Genossenschaft.</p>
+<p>Willkommen in der Mitgliederverwaltung der @name.</p>
 <p>
     Die Anwendung ist noch im Aufbau. Die Seiten in der Seitenleiste sind Platzhalter
     und werden in den Arbeitspaketen AP-02 bis AP-12 gefüllt.
 </p>
+
+@if (betragProAnteil is not null)
+{
+    <p>Betrag pro Geschäftsanteil: @betragProAnteil €</p>
+}
+
+@code {
+    private string name = "FJ Genossenschaft";
+    private string? betragProAnteil;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Werte aus der Tabelle „Einstellungen“ lesen. Zeigt zugleich, dass die Datenbank funktioniert.
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var einstellungen = await db.Einstellungen.ToDictionaryAsync(e => e.Schluessel, e => e.Wert);
+
+        name = einstellungen.GetValueOrDefault(Einstellung.NameDerGenossenschaft, name);
+        if (einstellungen.TryGetValue(Einstellung.BetragProAnteil, out var betrag))
+        {
+            // In der Datenbank steht „10.00“, angezeigt wird „10,00“.
+            betragProAnteil = decimal.Parse(betrag, System.Globalization.CultureInfo.InvariantCulture)
+                .ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("de-AT"));
+        }
+    }
+}
