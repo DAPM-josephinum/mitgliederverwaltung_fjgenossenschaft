@@ -1,0 +1,47 @@
+# Automatische Prüfung (AP-01.3, N-08): Bei jedem Pull Request und jedem Push auf main
+# wird die Solution gebaut, alle Tests laufen und die Formatierung wird geprüft.
+# Schlägt ein Schritt fehl, ist die Prüfung rot und der Pull Request darf nicht gemergt werden.
+name: Prüfung
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Die Prüfung liest nur das Repository, sie ändert nichts.
+permissions:
+  contents: read
+
+# Neuer Push auf denselben Branch: die alte, noch laufende Prüfung abbrechen.
+concurrency:
+  group: pruefung-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-und-test:
+    name: Build und Tests
+    # Windows, weil die Anwendung später auf dem Windows-Server der Schule läuft.
+    runs-on: windows-latest
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v7
+
+      - name: .NET 10 installieren
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Pakete laden (restore)
+        run: dotnet restore
+
+      # Warnungen erscheinen im Protokoll und als Hinweis direkt im Pull Request (Files changed).
+      - name: Bauen (build)
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Tests
+        run: dotnet test --no-build --configuration Release --verbosity normal
+
+      # Bricht ab, wenn der Code nicht so formatiert ist, wie es "dotnet format" machen würde.
+      # Lokal beheben mit: dotnet format
+      - name: Formatierung prüfen
+        run: dotnet format --no-restore --verify-no-changes --verbosity diagnostic
