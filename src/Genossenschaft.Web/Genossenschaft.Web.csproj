@@ -1,0 +1,16 @@
+<!-- Webanwendung: Blazor-Seiten, Layout mit Seitenleiste, Start der Anwendung (Program.cs). -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Genossenschaft.Core\Genossenschaft.Core.csproj" />
+    <ProjectReference Include="..\Genossenschaft.Data\Genossenschaft.Data.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+</Project>

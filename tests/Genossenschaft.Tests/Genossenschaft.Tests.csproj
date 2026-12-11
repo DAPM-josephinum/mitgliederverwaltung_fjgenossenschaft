@@ -1,0 +1,30 @@
+<!-- Automatische Tests mit xUnit (Fachlogik) und bUnit (Blazor-Seiten). -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="bunit" Version="2.15.2" />
+    <!-- Nur damit bUnit keine ältere Version mit bekannter Sicherheitslücke (GHSA-rqwp-67g9-2w53) mitbringt. -->
+    <PackageReference Include="Microsoft.Extensions.Validation" Version="10.0.16" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Genossenschaft.Web\Genossenschaft.Web.csproj" />
+    <ProjectReference Include="..\..\src\Genossenschaft.Core\Genossenschaft.Core.csproj" />
+    <ProjectReference Include="..\..\src\Genossenschaft.Data\Genossenschaft.Data.csproj" />
+  </ItemGroup>
+
+</Project>

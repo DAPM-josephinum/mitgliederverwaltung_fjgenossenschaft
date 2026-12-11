@@ -1,0 +1,46 @@
+@* Seitenleiste für Administration und Mitarbeit.
+   Am PC ist sie immer sichtbar, am Handy klappt sie über den Menü-Knopf auf.
+   Welche Rolle welche Einträge sieht, kommt mit der Anmeldung in AP-02. *@
+
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">FJ Genossenschaft</a>
+    </div>
+</div>
+
+<input type="checkbox" title="Menü öffnen" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="nav flex-column">
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">Übersicht</NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="personen">Personenliste</NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="klassenliste-importieren">Klassenliste importieren</NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="ausgetretene">Ausgetretene</NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="revision">Revision</NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="nachrichten-und-termine">Nachrichten und Termine</NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="geschenkkoerbe">Geschenkkörbe und Bestellungen</NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="zugaenge">Zugänge und Einstellungen</NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="mcp-zugaenge">MCP-Zugänge</NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="generalversammlung">Generalversammlung</NavLink>
+        </div>
+    </nav>
+</div>
