@@ -1,5 +1,7 @@
 # Mitgliederverwaltung FJ Genossenschaft
 
+[![Prüfung](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/actions/workflows/pruefung.yml/badge.svg)](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/actions/workflows/pruefung.yml)
+
 Schulprojekt DAPM · HBLFA Francisco Josephinum Wieselburg · 30.11.2026 bis 26.3.2027
 
 Webanwendung in C# (.NET 10, ASP.NET Core mit Blazor, SQLite), mit der die FJ Genossenschaft
@@ -58,6 +60,17 @@ dotnet run --project src/Genossenschaft.Web
 ```
 
 Danach im Browser http://localhost:5251 öffnen.
+
+Vor jedem Push dieselben Schritte wie die automatische Prüfung auf GitHub
+(`.github/workflows/pruefung.yml`, läuft bei jedem Pull Request und jedem Push auf `main`):
+
+```
+dotnet build
+dotnet test
+dotnet format --verify-no-changes
+```
+
+Meldet `dotnet format` etwas, behebt `dotnet format` (ohne Zusatz) es automatisch.
 
 | Projekt | Inhalt |
 |---|---|
