@@ -101,6 +101,24 @@ dotnet ef migrations add <NameDerAenderung> --project src/Genossenschaft.Data --
 
 Ein Test schlägt fehl, wenn das Modell geändert, aber keine Migration angelegt wurde.
 
+## Beispieldaten
+
+Im Ordner `Testdaten/` liegen **erfundene** Klassenlisten im Aufbau aus F-01 (Zeile 1: Klasse, Schuljahr,
+Schüleranzahl; Zeile 3: Kopfzeile „Nr“ und „Zu- und Vorname“; darunter eine Zeile pro Person):
+
+| Datei | Inhalt |
+|---|---|
+| `Klassenliste_1IT26_2026-27.xlsx` | 28 Personen, eine mit „ - R“ (Testfall T-01) |
+| `Klassenliste_2IT26_2027-28.xlsx` | dieselbe Klasse ein Jahr später, eine Person fehlt (Testfall T-15) |
+| `Klassenliste_2LWB25_2026-27.xlsx`, `Klassenliste_3IT24_2026-27.xlsx` | weitere Klassen, teils mit „ - R“ |
+
+Die Namen sind zufällig aus häufigen Vor- und Nachnamen zusammengesetzt. Neu erzeugen
+(gleicher Startwert, daher immer dieselben Personen):
+
+```
+dotnet run --project tools/Beispieldaten
+```
+
 ## Datenschutz
 
 Echte Klassenlisten, Mitgliederdaten und die Datenbankdatei kommen **nie** ins Repository.
