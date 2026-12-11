@@ -42,3 +42,7 @@ Spalte „Ergebnis“: Datum, Kürzel, ✔ oder ✘ mit Issue-Nummer, z. B. `3.2
 | T-16 | F-36 | Nachnamen einer Person händisch ändern, danach Klassenliste mit neuem Namen importieren | alter Name im Protokoll, Person beim Import als bekannt erkannt, keine zweite Person | AP-03 | |
 | T-17 | F-37 bis F-39, F-42 | Claude Desktop mit Mitarbeitsschlüssel verbinden, Mitgliederstand von IT26 abfragen | richtige Zahl, Aufruf im MCP-Protokoll | AP-12 | |
 | T-18 | F-38, F-41 | über MCP nach IBAN und E-Mail einer Person fragen; danach Schlüssel widerrufen und erneut abfragen | keine IBAN und keine E-Mail in der Antwort; nach dem Widerruf kein Zugriff mehr | AP-12 | |
+| T-19 | F-10 | Austrittserklärung mit Eingang 28.2.2027 und eine mit Eingang 1.3.2027 erfassen | wirksam zum 31.3.2027 bzw. 31.3.2028 | AP-04 | |
+| T-20 | F-08 | Beitritt erfassen, Vorstandsbeschluss mit Ablehnung eintragen | keine Mitgliedsnummer, Person ist kein Mitglied und zählt nicht im Mitgliederstand | AP-04 | |
+| T-21 | F-12, F-43, F-44 | Beschlussliste erstellen, Beschlussdatum eintragen, Auszahlungsliste erzeugen; ein Mitglied mit zurückgegebenem Schlüssel, eines ohne | alle wirksamen Austritte in der Liste; Kaution nur beim Mitglied mit zurückgegebenem Schlüssel | AP-04 | |
+| T-22 | F-19, F-20 | Verzeichnis über Zu- und Abgänge für das Geschäftsjahr 2026/27 erzeugen | Stand am 1.4. + Zugänge − Abgänge = Stand am 31.3.; Excel und PDF | AP-06 | |

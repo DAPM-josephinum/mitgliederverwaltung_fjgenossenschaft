@@ -11,6 +11,8 @@
 *.csv
 !**/Testdaten/*.xlsx
 !**/Testdaten/*.csv
+# Backlog-Bericht aus den GitHub-Issues (keine Personendaten), erzeugt mit tools/backlog/export_backlog.py
+!docs/FJG_Backlog.xlsx
 # Datensicherungen, Mails aus der Entwicklung
 backup/
 Sicherungen/
