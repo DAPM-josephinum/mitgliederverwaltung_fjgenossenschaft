@@ -3,9 +3,9 @@
 Aus dem Projektplan, Kapitel 2 und 3. Die Nummern werden in Issues, Branches, Pull Requests und Testfällen verwendet.
 Neue Anforderungen bekommen die nächste freie Nummer, bestehende Nummern werden nie umvergeben.
 
-Quelle: A = Anforderungsdokument, M = Meeting-Notizen, F = Fragenrunde vom 27.11.2026, B = Beitritts- und Austrittserklärung (Formulare), G = Antworten der Genossenschaft vom 11.12.2026, Team = vom Team ergänzt.
+Quelle: A = Anforderungsdokument, M = Meeting-Notizen, F = Fragenrunde vom 27.11.2026, B = Beitritts- und Austrittserklärung (Formulare), G = Antworten der Genossenschaft vom 11.12.2026, S = 3. Sprint-Meeting vom 11.12.2026, Team = vom Team ergänzt.
 
-**40 Muss**, **4 Kann**. Wenn es eng wird, fallen zuerst F-17, F-30 und F-35 weg, danach wird F-29 auf E-Mail beschränkt (Kapitel 11).
+**41 Muss**, **4 Kann**. Wenn es eng wird, fallen zuerst F-17, F-30 und F-35 weg, danach wird F-29 auf E-Mail beschränkt (Kapitel 11).
 
 ## Funktionale Anforderungen
 
@@ -76,6 +76,7 @@ Quelle: A = Anforderungsdokument, M = Meeting-Notizen, F = Fragenrunde vom 27.11
 | F-33 | Die Administration pflegt Körbe, Preise, Inhalt und Sichtbarkeit in der Anwendung. | Muss | M | AP-11 |
 | F-34 | Übersicht aller Bestellungen mit Status (neu, in Arbeit, erledigt, storniert). | Muss | M | AP-11 |
 | F-35 | Bestellungen als Excel-Datei speichern. | Kann | – | AP-11 |
+| F-45 | Bestellen können auch Gäste (nicht Mitglieder), aber nur mit einer E-Mail-Adresse von josephinum.at. Die Anwendung schickt einen Code an diese Adresse; erst nach Eingabe des Codes wird die Bestellung angenommen. | Muss | S | AP-11 |
 
 ### MCP-Schnittstelle für KI-Assistenten
 
@@ -100,6 +101,7 @@ Quelle: A = Anforderungsdokument, M = Meeting-Notizen, F = Fragenrunde vom 27.11
 | N-06 | Geheimnisse (Mail-Passwort, Push-Schlüssel) stehen nicht im Code und nicht auf GitHub, sondern in einer lokalen Konfigurationsdatei. | AP-01, AP-07 |
 | N-07 | Code, Kommentare und Oberfläche sind so geschrieben, dass das Team sie bei der Präsentation erklären kann. | alle |
 | N-08 | Wichtige Berechnungen (Import, IBAN, Revision, automatischer Austritt) sind durch automatische Tests abgedeckt. | AP-01 |
+| N-09 | Bedienbarkeit: Ein neues Mitglied lässt sich auf einer Seite ohne Umwege erfassen (Beitrittserklärung von oben nach unten abtippen, keine Pflichtfelder, die auf dem Formular fehlen, sinnvolle Vorbelegungen). | AP-04 |
 
 ## Sicherheit, Datenschutz, Schulserver (vor der Abnahme, AP-13)
 
@@ -108,12 +110,12 @@ S-03 (Anmeldung mit Schulkonten) kommt erst nach dem Projekt. S-10 wird beim Spe
 | Nr. | Thema | Was zu tun ist |
 |---|---|---|
 | S-01 | Betrieb auf dem Schulserver | Installation auf dem Windows-Server der Schule, Start als Dienst, Absprache mit der Schul-IT. |
-| S-02 | HTTPS / SSL | Zertifikat für die Adresse der Anwendung. Ohne HTTPS funktionieren Push-Nachrichten außerhalb des Entwicklungsrechners nicht. |
+| S-02 | HTTPS / SSL | Kostenloses Zertifikat über Let's Encrypt für die Adresse der Anwendung, ein Dienst verlängert es automatisch vor Ablauf der 90 Tage. Ohne HTTPS funktionieren Push-Nachrichten außerhalb des Entwicklungsrechners nicht. |
 | S-03 | Anmeldung mit Schulkonten (SSO) | Prüfen, ob die Schule Microsoft 365 nutzt; dann Anmeldung über Microsoft (OpenID Connect) statt SAML. Erst nach dem Projekt, nicht Teil von AP-13. |
 | S-04 | Datenschutz (DSGVO) | Verantwortliche Stelle festlegen (Genossenschaft oder Schule), Verarbeitungsverzeichnis, Informationspflicht beim Beitritt, Einwilligung für Push und E-Mail. |
 | S-05 | Minderjährige | Klären, ob für Mitglieder unter 18 Jahren Daten von Erziehungsberechtigten nötig sind (O-02; das Beitrittsformular sieht keine Felder dafür vor). |
 | S-06 | Löschfristen | Wie lange Daten nach Austritt und Rückzahlung aufbewahrt werden; danach automatisch löschen oder anonymisieren. |
-| S-07 | Datensicherung | Tägliche Sicherung der Datenbankdatei, Aufbewahrung, Test der Wiederherstellung. |
+| S-07 | Datensicherung | Tägliche Sicherung der PostgreSQL-Datenbank (`pg_dump`), Aufbewahrung, Test der Wiederherstellung. Backup-Konzept: O-26. |
 | S-08 | Weitere Absicherung | Sperre nach mehreren falschen Passwörtern, Protokoll der Anmeldungen, Rechte auf Server und Datenbankdatei, regelmäßige Updates. |
 | S-09 | MCP-Schnittstelle absichern | MCP nur über HTTPS, Zugangsschlüssel nur als Hash gespeichert und mit Ablaufdatum, Begrenzung der Aufrufe pro Minute, Klärung, welche Daten an KI-Dienste gehen dürfen (Minderjährige, DSGVO; O-20). |
 | S-10 | Legitimationsdaten | Ausweisnummern nur speichern, wenn nötig (O-22); dann verschlüsselt, nur für die Administration sichtbar, nie in Listen, Exporten oder über MCP. |

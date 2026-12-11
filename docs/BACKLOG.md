@@ -3,8 +3,8 @@
 Übersicht über alle Arbeitspakete, Aufgaben und offenen Punkte aus dem Projektplan (Stand **11.12.2026**, mit den Antworten der Genossenschaft vom 11.12.).
 Gearbeitet wird mit den [Issues](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/issues); diese Datei ist die Gesamtsicht zum Nachschlagen und wird bei jeder Änderung am Plan oder an den Issues mit nachgezogen.
 
-- **15 Arbeitspakete** (AP-00 bis AP-14), **48 Aufgaben** (je Aufgabe ein Pull Request), **25 offene Punkte** (O-01 bis O-25, davon 5 geklärt)
-- **40 Muss-** und **4 Kann-Anforderungen** (F-01 bis F-44), N-01 bis N-08, S-01 bis S-10, Testfälle T-01 bis T-22
+- **15 Arbeitspakete** (AP-00 bis AP-14), **48 Aufgaben** (je Aufgabe ein Pull Request), **26 offene Punkte** (O-01 bis O-26, davon 5 geklärt)
+- **41 Muss-** und **4 Kann-Anforderungen** (F-01 bis F-45), N-01 bis N-09, S-01 bis S-10, Testfälle T-01 bis T-23
 
 Wie Labels, Milestones und Abhängigkeiten funktionieren: [ARBEITSWEISE.md](ARBEITSWEISE.md#backlog).
 
@@ -23,9 +23,9 @@ Wie Labels, Milestones und Abhängigkeiten funktionieren: [ARBEITSWEISE.md](ARBE
 | AP-08 | #9 | Nachrichten (F-25, F-26) | 1.3.–5.3.2027 | Vorabnahme Hofmarcher | AP-07 | O-21 |
 | AP-09 | #10 | Push und installierbare Web-App (F-27) | 1.3.–5.3.2027 | Vorabnahme Hofmarcher | AP-08 | – |
 | AP-10 | #11 | Kalender und Erinnerungen (F-28 bis F-30) | 1.3.–11.3.2027 | Vorabnahme Hofmarcher | AP-08, AP-09 | – |
-| AP-11 | #12 | Geschenkkörbe (F-31 bis F-35) | 11.1.–19.2.2027 | Vorabnahme Hofmarcher | AP-02 (E-Mails: AP-07) | – |
+| AP-11 | #12 | Geschenkkörbe (F-31 bis F-35, F-45) | 11.1.–19.2.2027 | Vorabnahme Hofmarcher | AP-02 (E-Mails: AP-07) | – |
 | AP-12 | #13 | MCP-Schnittstelle (F-37 bis F-42) | 22.2.–5.3.2027 | Vorabnahme Hofmarcher | AP-02, AP-06, AP-08 | O-19, O-20 |
-| AP-13 | #14 | Sicherheit, Datenschutz, Schulserver (S-01, S-02, S-04 bis S-10) | 22.2.–11.3.2027 | Vorabnahme Hofmarcher | AP-07 | O-02, O-17, O-18, O-20, O-22 |
+| AP-13 | #14 | Sicherheit, Datenschutz, Schulserver (S-01, S-02, S-04 bis S-10) | 22.2.–11.3.2027 | Vorabnahme Hofmarcher | AP-07 | O-02, O-17, O-18, O-20, O-22, O-26 |
 | AP-14 | #15 | Testphase, Vorabnahme, Abnahme, Dokumentation | 8.3.–26.3.2027 | Projektende | AP-13 | O-13 |
 
 ## Zeitplan
@@ -110,7 +110,7 @@ Keine Unter-Issues; Doku und Repo-Pflege laufen über Branches `ap00-…`.
 | Aufgabe | Issue | Titel | Anforderungen | Branch |
 |---|---|---|---|---|
 | AP-01.1 | #37 | Solution und Layout | N-01, N-06 | `ap01-1-solution-und-layout` |
-| AP-01.2 | #38 | Datenbank und Migration | – | `ap01-2-datenbank-und-migration` |
+| AP-01.2 | #38 | Datenbank und Migration (PostgreSQL) | – | `ap01-2-datenbank-und-migration` |
 | AP-01.3 | #39 | GitHub Actions | N-08 | `ap01-3-github-actions` |
 | AP-01.4 | #40 | Beispieldaten | – | `ap01-4-beispieldaten` |
 
@@ -144,7 +144,7 @@ Beitritt mit allen Angaben der Beitrittserklärung, Vorstandsbeschluss und Eintr
 | Aufgabe | Issue | Titel | Anforderungen | Branch |
 |---|---|---|---|---|
 | AP-04.1 | #48 | Tabellen Mitgliedschaft, Anteil, Generalversammlung, Schlüsselkaution | F-07 bis F-10, F-43, F-44 | `ap04-1-tabellen-mitgliedschaft-und-anteil` |
-| AP-04.2 | #49 | Beitritt mit Vorstandsbeschluss und Einzahlung | F-07, F-08, F-09, F-14, S-10 | `ap04-2-beitritt-und-einzahlung` |
+| AP-04.2 | #49 | Beitritt mit Vorstandsbeschluss und Einzahlung | F-07, F-08, F-09, F-14, S-10, N-09 | `ap04-2-beitritt-und-einzahlung` |
 | AP-04.3 | #50 | Austritt mit Wirksamkeitsdatum | F-10, F-44 | `ap04-3-austritt-mit-wirksamkeitsdatum` |
 | AP-04.4 | #90 | Generalversammlung, Auszahlung und Rückzahlung | F-12, F-43, F-44 | `ap04-4-generalversammlung-und-rueckzahlung` |
 | AP-04.5 | #51 | Schuljahresabschluss | F-11 | `ap04-5-schuljahresabschluss` |
@@ -218,7 +218,7 @@ Fast unabhängig, gut für Teammitglieder mit wenig Zeit (`good first issue`). L
 | Aufgabe | Issue | Titel | Anforderungen | Branch |
 |---|---|---|---|---|
 | AP-11.1 | #71 | Körbe verwalten | F-33 | `ap11-1-koerbe-verwalten` |
-| AP-11.2 | #72 | Öffentliche Seite und Bestellformular | F-31, F-32 | `ap11-2-oeffentliche-seite-und-bestellformular` |
+| AP-11.2 | #72 | Öffentliche Seite und Bestellformular | F-31, F-32, F-45 | `ap11-2-oeffentliche-seite-und-bestellformular` |
 | AP-11.3 | #73 | Bestellübersicht und Excel | F-34, F-35 | `ap11-3-bestelluebersicht-und-excel` |
 
 ### AP-12 MCP-Schnittstelle (#13)
@@ -280,6 +280,16 @@ Testen: Bsteh, Teufl, Kerschbaumer, zusätzlich laufend nach jedem Paket.
 | O-23 | #87 | Weiterhin nur ein Anteil pro Mitglied, oder mehrere Anteile und Nachzeichnen verwalten? | Hofmarcher | 18.12.2026 | F-09, AP-04 | offen |
 | O-24 | #88 | Schlüsselkaution: wer, wie hoch, wann bezahlt, in der Anwendung verwalten? | Hofmarcher | 15.1.2027 | F-44, AP-04 | offen |
 | O-25 | #89 | Frist Ende Februar: Eingangs- oder Unterschriftsdatum? Im Schaltjahr bis 29.2.? | Hofmarcher | 15.1.2027 | F-10 | offen |
+| O-26 | #95 | Backup-Konzept: wie oft, womit, wohin, wie lange, wer prüft die Wiederherstellung? | Team, mit Schul-IT | 15.1.2027 | S-07, AP-13 | offen |
+
+## Änderungen aus dem 3. Sprint-Meeting (11.12.2026)
+
+- **PostgreSQL statt SQLite** als Datenbank. AP-01.2 (#38) angepasst, PR #92 muss noch umgestellt werden.
+- **Bedienbarkeit:** Neue Mitglieder ohne Umwege eintragen (N-09, in AP-04.2 #49).
+- **Geschenkkörbe:** Auch Gäste dürfen bestellen, aber nur mit einer josephinum.at-Adresse und einem Bestätigungscode (F-45, AP-11.2 #72, Testfall T-23).
+- **Sicherheit:** Erst eine erste Version bauen, danach in AP-13 auf Security prüfen. An die DSGVO halten, erste Tests nur mit anonymisierten Daten. HTTPS über Let's Encrypt mit automatischer Verlängerung (S-02, AP-13.1 #79).
+- **Backups:** Backup-Konzept als offener Punkt O-26 (#95), blockiert AP-13; Sicherung mit `pg_dump` (S-07, AP-13.4 #82).
+- Alle Punkte sollen auch in den Projektplan (Word) übernommen werden.
 
 ## Änderungen gegenüber dem Stand vom 27.11.2026
 

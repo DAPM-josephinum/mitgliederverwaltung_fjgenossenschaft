@@ -2,7 +2,7 @@
 
 Schulprojekt DAPM · HBLFA Francisco Josephinum Wieselburg · 30.11.2026 bis 26.3.2027
 
-Webanwendung in C# (.NET 10, ASP.NET Core mit Blazor, SQLite), mit der die FJ Genossenschaft
+Webanwendung in C# (.NET 10, ASP.NET Core mit Blazor, PostgreSQL), mit der die FJ Genossenschaft
 Ein- und Austritte, Geschäftsanteile, Auswertungen für die Revision, Mitgliederinfos mit Kalender
 und Geschenkkorb-Bestellungen verwaltet.
 
@@ -17,8 +17,8 @@ und Geschenkkorb-Bestellungen verwaltet.
 | Dashboard mit Diagrammen (Excel, aus den Issues erzeugt) | [docs/FJG_Backlog.xlsx](docs/FJG_Backlog.xlsx) |
 | Was als Nächstes dran ist | [Issues nach Milestone](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/milestones?direction=asc&sort=due_date) |
 | Offene Fragen an Genossenschaft, Lehrkraft, Schul-IT | [Issues mit `typ:offener-punkt`](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/issues?q=is%3Aopen+label%3Atyp%3Aoffener-punkt) |
-| Anforderungen F-01 bis F-44, N-01 bis N-08, S-01 bis S-10 | [docs/ANFORDERUNGEN.md](docs/ANFORDERUNGEN.md) |
-| Testfälle T-01 bis T-22 | [docs/TESTFAELLE.md](docs/TESTFAELLE.md) |
+| Anforderungen F-01 bis F-45, N-01 bis N-09, S-01 bis S-10 | [docs/ANFORDERUNGEN.md](docs/ANFORDERUNGEN.md) |
+| Testfälle T-01 bis T-23 | [docs/TESTFAELLE.md](docs/TESTFAELLE.md) |
 | Wie wir arbeiten (Branches, Pull Requests, Review) | [docs/ARBEITSWEISE.md](docs/ARBEITSWEISE.md) |
 
 Der Projektplan selbst (Word-Dokument) wird außerhalb von GitHub gepflegt. Ändert sich dort etwas

@@ -46,3 +46,4 @@ Spalte „Ergebnis“: Datum, Kürzel, ✔ oder ✘ mit Issue-Nummer, z. B. `3.2
 | T-20 | F-08 | Beitritt erfassen, Vorstandsbeschluss mit Ablehnung eintragen | keine Mitgliedsnummer, Person ist kein Mitglied und zählt nicht im Mitgliederstand | AP-04 | |
 | T-21 | F-12, F-43, F-44 | Beschlussliste erstellen, Beschlussdatum eintragen, Auszahlungsliste erzeugen; ein Mitglied mit zurückgegebenem Schlüssel, eines ohne | alle wirksamen Austritte in der Liste; Kaution nur beim Mitglied mit zurückgegebenem Schlüssel | AP-04 | |
 | T-22 | F-19, F-20 | Verzeichnis über Zu- und Abgänge für das Geschäftsjahr 2026/27 erzeugen | Stand am 1.4. + Zugänge − Abgänge = Stand am 31.3.; Excel und PDF | AP-06 | |
+| T-23 | F-45 | Als Gast mit einer fremden Adresse bestellen, danach mit einer josephinum.at-Adresse und falschem, dann richtigem Code | fremde Adresse abgelehnt, falscher Code abgelehnt, mit richtigem Code ist die Bestellung angenommen | AP-11 | |
