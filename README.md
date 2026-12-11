@@ -71,6 +71,23 @@ Danach im Browser http://localhost:5251 öffnen.
 kopieren und ausfüllen. `appsettings.Local.json` ist in der `.gitignore` gesperrt und überschreibt die
 Werte aus `appsettings.json`.
 
+## Datenbank
+
+SQLite über Entity Framework Core. Die Datei liegt standardmäßig unter
+`src/Genossenschaft.Web/Daten/genossenschaft.db` (einstellbar in `appsettings.json` unter
+`ConnectionStrings:Genossenschaft`, ein relativer Pfad bezieht sich auf den Ordner der Anwendung).
+Beim Start legt die Anwendung die Datei an und wendet alle fehlenden Migrationen an.
+Die Datei ist in der `.gitignore` gesperrt (`*.db`).
+
+Tabelle geändert? Dann eine Migration anlegen (das Werkzeug `dotnet-ef` ist im Repository eingetragen):
+
+```
+dotnet tool restore
+dotnet ef migrations add <NameDerAenderung> --project src/Genossenschaft.Data --startup-project src/Genossenschaft.Web --output-dir Migrationen
+```
+
+Ein Test schlägt fehl, wenn das Modell geändert, aber keine Migration angelegt wurde.
+
 ## Datenschutz
 
 Echte Klassenlisten, Mitgliederdaten und die Datenbankdatei kommen **nie** ins Repository.
