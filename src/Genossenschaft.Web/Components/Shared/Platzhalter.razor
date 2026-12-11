@@ -1,0 +1,27 @@
+@* Platzhalter für Seiten, die erst in einem späteren Arbeitspaket gebaut werden.
+   Verwendung: <Platzhalter Titel="Revision" Arbeitspaket="AP-06" /> *@
+
+<PageTitle>@Titel</PageTitle>
+
+<h1>@Titel</h1>
+
+@if (!string.IsNullOrEmpty(Beschreibung))
+{
+    <p>@Beschreibung</p>
+}
+
+<div class="alert alert-info" role="status">Folgt in @Arbeitspaket.</div>
+
+@code {
+    /// <summary>Überschrift der Seite, z. B. „Revision“.</summary>
+    [Parameter, EditorRequired]
+    public string Titel { get; set; } = "";
+
+    /// <summary>Arbeitspaket, in dem die Seite gebaut wird, z. B. „AP-06“.</summary>
+    [Parameter, EditorRequired]
+    public string Arbeitspaket { get; set; } = "";
+
+    /// <summary>Ein Satz, was auf der Seite später zu sehen ist.</summary>
+    [Parameter]
+    public string? Beschreibung { get; set; }
+}
