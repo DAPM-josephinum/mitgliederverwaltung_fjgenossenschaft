@@ -28,6 +28,72 @@ Wie Labels, Milestones und Abhängigkeiten funktionieren: [ARBEITSWEISE.md](ARBE
 | AP-13 | #14 | Sicherheit, Datenschutz, Schulserver (S-01, S-02, S-04 bis S-10) | 22.2.–11.3.2027 | Vorabnahme Hofmarcher | AP-07 | O-02, O-17, O-18, O-20, O-22 |
 | AP-14 | #15 | Testphase, Vorabnahme, Abnahme, Dokumentation | 8.3.–26.3.2027 | Projektende | AP-13 | O-13 |
 
+## Zeitplan
+
+```mermaid
+gantt
+    title Mitgliederverwaltung FJ Genossenschaft · 30.11.2026 bis 26.3.2027
+    dateFormat YYYY-MM-DD
+    axisFormat %d.%m.
+    tickInterval 1week
+    todayMarker stroke-width:3px,stroke:#c00000
+
+    section Ferien
+    Weihnachtsferien      :done, 2026-12-24, 2027-01-07
+    Semesterferien        :done, 2027-02-01, 2027-02-07
+    Osterferien           :done, 2027-03-20, 2027-03-30
+
+    section Start
+    AP-00 Vorbereitung    :ap00, 2026-11-30, 2026-12-12
+    AP-01 Grundgerüst     :ap01, 2026-12-07, 2026-12-19
+    AP-02 Anmeldung       :ap02, 2026-12-14, 2027-01-16
+    Plan freigegeben      :milestone, crit, 2026-12-11, 0d
+
+    section Zwischenstand
+    AP-03 Import          :ap03, 2027-01-07, 2027-01-23
+    AP-04 Mitgliedschaft  :crit, ap04, 2027-01-18, 2027-02-13
+    AP-05 Listen und Excel :ap05, 2027-01-25, 2027-02-13
+    AP-11 Geschenkkörbe   :ap11, 2027-01-11, 2027-02-20
+    Zwischenstand Hofmarcher :milestone, crit, 2027-02-12, 0d
+
+    section Vorabnahme
+    AP-06 Revision        :ap06, 2027-02-15, 2027-02-27
+    AP-07 Mitgliederzugang :ap07, 2027-02-15, 2027-02-27
+    AP-12 MCP             :ap12, 2027-02-22, 2027-03-06
+    AP-13 Sicherheit und Server :crit, ap13, 2027-02-22, 2027-03-12
+    AP-08 Nachrichten     :ap08, 2027-03-01, 2027-03-06
+    AP-09 Push            :ap09, 2027-03-01, 2027-03-06
+    AP-10 Kalender        :ap10, 2027-03-01, 2027-03-12
+    Vorabnahme Hofmarcher :milestone, crit, 2027-03-12, 0d
+
+    section Abschluss
+    AP-14 Test, Abnahme, Doku :ap14, 2027-03-08, 2027-03-27
+    Abnahme               :milestone, crit, 2027-03-19, 0d
+    Projektende           :milestone, crit, 2027-03-26, 0d
+```
+
+Rot = kritischer Pfad (AP-04 für den Zwischenstand, AP-13 für die Abnahme) und Termine; grau = Ferien.
+
+## Dashboard (Excel)
+
+[`docs/FJG_Backlog.xlsx`](FJG_Backlog.xlsx) ist ein Bericht mit Diagrammen, der aus den Issues erzeugt wird (wie bei CARE). Auf GitHub über **Download** (rechts oben in der Dateiansicht) herunterladen und in Excel öffnen; die Zahlen werden beim Öffnen neu berechnet.
+
+| Blatt | Inhalt |
+|---|---|
+| **Dashboard** | Kennzahlen (Aufgaben, Erledigt, Muss offen, In Prüfung, offene Fragen, Fortschritt, Tage bis Abnahme), Fortschritt pro Arbeitspaket, Muss/Kann, wer welche Fragen klärt, Termine, Beiträge pro Person, Aktivität pro Woche |
+| **Zeitplan** | Gantt nach Wochen mit Ferien, Terminen und der aktuellen Woche |
+| **Backlog** | Alle Aufgaben mit Status, Verantwortlichen, Anforderungen, Blockern, Branch; Filter in der Kopfzeile, Links zu Issues und PRs |
+| **Offene Punkte** | O-01 bis O-25 mit Frist, Tagen bis zur Frist, wer klärt, was sie blockieren |
+| **GitHub-Stand** | Milestones, Pull Requests, Commits, CI-Läufe |
+| **Legende** | Erklärung der Spalten |
+
+Nie händisch ändern, sondern neu erzeugen (im Repo-Ordner) und per Pull Request einchecken, z. B. vor jedem Termin mit Frau Hofmarcher:
+
+```
+pip install openpyxl
+python tools/backlog/export_backlog.py
+```
+
 ## Arbeitspakete und Aufgaben
 
 ### AP-00 Vorbereitung (#1)

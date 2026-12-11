@@ -13,7 +13,8 @@ und Geschenkkorb-Bestellungen verwaltet.
 | Was | Wo |
 |---|---|
 | Backlog (Arbeitspakete, Aufgaben, Fehler) | [Issues](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/issues) |
-| Gesamtsicht über alle Pakete, Aufgaben und offenen Punkte | [docs/BACKLOG.md](docs/BACKLOG.md) |
+| Gesamtsicht über alle Pakete, Aufgaben und offenen Punkte, Zeitplan | [docs/BACKLOG.md](docs/BACKLOG.md) |
+| Dashboard mit Diagrammen (Excel, aus den Issues erzeugt) | [docs/FJG_Backlog.xlsx](docs/FJG_Backlog.xlsx) |
 | Was als Nächstes dran ist | [Issues nach Milestone](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/milestones?direction=asc&sort=due_date) |
 | Offene Fragen an Genossenschaft, Lehrkraft, Schul-IT | [Issues mit `typ:offener-punkt`](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/issues?q=is%3Aopen+label%3Atyp%3Aoffener-punkt) |
 | Anforderungen F-01 bis F-44, N-01 bis N-08, S-01 bis S-10 | [docs/ANFORDERUNGEN.md](docs/ANFORDERUNGEN.md) |
