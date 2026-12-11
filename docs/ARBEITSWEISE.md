@@ -15,7 +15,7 @@ Niemand arbeitet direkt auf `main`.
 
 ## Backlog
 
-Das Backlog sind die [Issues](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/issues). Die Art erkennt man am Label `typ:…`:
+Das Backlog sind die [Issues](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/issues). Die Gesamtsicht mit allen Paketen, Aufgaben, Branches und offenen Punkten steht in [BACKLOG.md](BACKLOG.md); sie wird bei jeder Änderung an Plan oder Issues im selben Pull Request mit nachgezogen. Die Art eines Issues erkennt man am Label `typ:…`:
 
 | Label | Was | Beispiel |
 |---|---|---|
@@ -85,7 +85,7 @@ Fehler kommen als Issue mit der Vorlage „Fehler“ ins Backlog, das Ergebnis i
 ## Offene Punkte
 
 Bis eine Frage beantwortet ist, arbeitet das Team mit dem Vorschlag aus dem Plan.
-Kommt eine Antwort: ins Issue schreiben (wer, wann, was), Issue schließen, und falls sich Anforderungen ändern, `docs/ANFORDERUNGEN.md` per Pull Request anpassen.
+Kommt eine Antwort: ins Issue schreiben (wer, wann, was), Issue schließen, und falls sich Anforderungen ändern, `docs/ANFORDERUNGEN.md` und `docs/BACKLOG.md` per Pull Request anpassen.
 
 ## Datenschutz im Repository
 

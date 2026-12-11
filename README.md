@@ -13,10 +13,11 @@ und Geschenkkorb-Bestellungen verwaltet.
 | Was | Wo |
 |---|---|
 | Backlog (Arbeitspakete, Aufgaben, Fehler) | [Issues](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/issues) |
+| Gesamtsicht über alle Pakete, Aufgaben und offenen Punkte | [docs/BACKLOG.md](docs/BACKLOG.md) |
 | Was als Nächstes dran ist | [Issues nach Milestone](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/milestones?direction=asc&sort=due_date) |
 | Offene Fragen an Genossenschaft, Lehrkraft, Schul-IT | [Issues mit `typ:offener-punkt`](https://github.com/DAPM-josephinum/mitgliederverwaltung_fjgenossenschaft/issues?q=is%3Aopen+label%3Atyp%3Aoffener-punkt) |
-| Anforderungen F-01 bis F-42, N-01 bis N-08, S-01 bis S-09 | [docs/ANFORDERUNGEN.md](docs/ANFORDERUNGEN.md) |
-| Testfälle T-01 bis T-18 | [docs/TESTFAELLE.md](docs/TESTFAELLE.md) |
+| Anforderungen F-01 bis F-44, N-01 bis N-08, S-01 bis S-10 | [docs/ANFORDERUNGEN.md](docs/ANFORDERUNGEN.md) |
+| Testfälle T-01 bis T-22 | [docs/TESTFAELLE.md](docs/TESTFAELLE.md) |
 | Wie wir arbeiten (Branches, Pull Requests, Review) | [docs/ARBEITSWEISE.md](docs/ARBEITSWEISE.md) |
 
 Der Projektplan selbst (Word-Dokument) wird außerhalb von GitHub gepflegt. Ändert sich dort etwas
