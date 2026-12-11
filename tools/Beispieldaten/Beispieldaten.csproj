@@ -1,0 +1,15 @@
+<!-- Kleines Werkzeug: erzeugt erfundene Klassenlisten als Excel-Dateien in Testdaten/. Gehört nicht zur Anwendung. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Genossenschaft.Core\Genossenschaft.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
