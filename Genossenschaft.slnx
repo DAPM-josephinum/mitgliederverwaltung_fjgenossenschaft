@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Genossenschaft.Core/Genossenschaft.Core.csproj" />
+    <Project Path="src/Genossenschaft.Data/Genossenschaft.Data.csproj" />
+    <Project Path="src/Genossenschaft.Web/Genossenschaft.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Genossenschaft.Tests/Genossenschaft.Tests.csproj" />
+  </Folder>
+</Solution>
