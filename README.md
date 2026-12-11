@@ -6,7 +6,7 @@ Webanwendung in C# (.NET 10, ASP.NET Core mit Blazor, SQLite), mit der die FJ Ge
 Ein- und Austritte, Geschäftsanteile, Auswertungen für die Revision, Mitgliederinfos mit Kalender
 und Geschenkkorb-Bestellungen verwaltet.
 
-> **Stand:** AP-00 Vorbereitung. Es gibt noch keinen Code. Das Grundgerüst entsteht in AP-01.
+> **Stand:** AP-01 Grundgerüst. Die Anwendung startet, alle Seiten sind noch Platzhalter.
 
 ## Wo steht was?
 
@@ -49,7 +49,27 @@ Plan besprochen und genehmigt von: Thomas Riegler.
 
 ## Starten
 
-Folgt mit AP-01 (Grundgerüst).
+Voraussetzung: [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+```
+dotnet build
+dotnet test
+dotnet run --project src/Genossenschaft.Web
+```
+
+Danach im Browser http://localhost:5251 öffnen.
+
+| Projekt | Inhalt |
+|---|---|
+| `src/Genossenschaft.Web` | Blazor-Seiten, Layout mit Seitenleiste, Start der Anwendung (`Program.cs`) |
+| `src/Genossenschaft.Core` | Fachlogik ohne Oberfläche und Datenbank (Import, IBAN, Mitgliedschaft, Revision) |
+| `src/Genossenschaft.Data` | Datenbank: DbContext, Tabellen, Migrationen |
+| `tests/Genossenschaft.Tests` | Automatische Tests (xUnit, bUnit) |
+
+**Geheimnisse (N-06):** Mail-Passwort und Push-Schlüssel kommen nie in den Code. Dazu
+`src/Genossenschaft.Web/appsettings.Local.Beispiel.json` nach `appsettings.Local.json` (gleicher Ordner)
+kopieren und ausfüllen. `appsettings.Local.json` ist in der `.gitignore` gesperrt und überschreibt die
+Werte aus `appsettings.json`.
 
 ## Datenschutz
 
